@@ -18,7 +18,7 @@
   .sway{animation:sway 6s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 1.2deg))}}
   .tape{position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(195,245,112,.7);transform:rotate(-4deg);border-radius:3px}
-  .tape.b{background:rgba(222,235,255,.9)}
+  .tape.b{background:rgba(4,85,246,.28)}
   .pin{position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5B8DFF,var(--blue) 60%,#0340BA);box-shadow:0 3px 6px rgba(11,37,64,.25)}
   .pin.g{background:radial-gradient(circle at 35% 35%,#E2FFB0,#9BDA45 60%,#6FB222)}
   .hand{font-family:var(--hand);font-weight:700}
@@ -57,8 +57,8 @@
   .sticky p{margin:12px 0 0;font-size:16px;line-height:1.55;color:#2B4057}
 
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
-  .index{position:relative;background:#fff;border-radius:6px;padding:26px 22px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 12px 26px -18px rgba(11,37,64,.3);background-image:repeating-linear-gradient(#fff 0 27px,#EEF3FA 27px 28px)}
-  .index.i1{--r:1deg;animation-delay:1s}.index.i2{--r:-1deg;animation-delay:1.15s}
+  .index{position:relative;background:#fff;border-radius:6px;padding:26px 22px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 12px 26px -18px rgba(11,37,64,.3);border-top:4px solid #DEEBFF}
+  .index.i1{--r:1deg;animation-delay:1s;border-top-color:#E7E9EE}.index.i2{--r:-1deg;animation-delay:1.15s}
   .index .ic{flex:0 0 auto;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:#F3F5F8}
   .index.i2 .ic{background:var(--blue75)}
   .index .ic svg{width:38px;height:38px}
@@ -75,7 +75,7 @@
   .arrow{position:absolute;left:150px;top:-26px;width:90px;height:60px;overflow:visible}
   .arrow path{fill:none;stroke:#7BD62E;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1s 2s ease-out forwards}
 
-  @media (max-width:720px){.hero,.notes,.cards{grid-template-columns:1fr}.board{padding:28px 20px}.back{flex-direction:column;align-items:flex-start}.arrow{display:none}}
+  @media (max-width:640px){.hero,.notes,.cards{grid-template-columns:1fr}.board{padding:28px 20px}.back{flex-direction:column;align-items:flex-start}.arrow{display:none}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.drop{opacity:1;transform:rotate(var(--r,0deg))}h1 path,.dd svg *,.arrow path{stroke-dashoffset:0}}
 </style>
 </head>

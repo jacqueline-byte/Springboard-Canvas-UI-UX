@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dark Week · Time to Pause</title>
+<title>Time to Pause</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
   .label i{width:22px;height:22px;border-radius:50%;background:var(--leaf);display:grid;place-items:center}
   .label i b{width:8px;height:8px;border-radius:50%;background:var(--spark);animation:pulse 3s ease-in-out infinite}
   @keyframes pulse{50%{transform:scale(1.5);opacity:.5}}
-  h1{margin:18px 0 0;font-size:clamp(46px,6.4vw,74px);line-height:1;letter-spacing:-.04em;font-weight:800;white-space:nowrap}
+  h1{margin:0;font-size:clamp(46px,6.4vw,74px);line-height:1;letter-spacing:-.04em;font-weight:800;white-space:nowrap}
   h1 .p{position:relative;display:inline-block}
   h1 svg{position:absolute;left:-3%;bottom:-16px;width:106%;height:20px;overflow:visible}
   h1 path{fill:none;stroke:var(--spark);stroke-width:6;stroke-linecap:round;stroke-dasharray:330;stroke-dashoffset:330;animation:draw 1.6s .6s cubic-bezier(.6,0,.2,1) forwards}
@@ -57,11 +57,7 @@
   @keyframes halo{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
 
   /* ================= POND: what's on pause ================= */
-  .pond{position:relative;padding:40px 40px 54px;background:linear-gradient(180deg,#DDEBFF 0%,#CFE2FF 55%,#D8E9FF 100%);overflow:hidden;cursor:default}
-  .shine{position:absolute;height:3px;border-radius:3px;background:rgba(255,255,255,.75);animation:shine ease-in-out infinite;pointer-events:none}
-  @keyframes shine{0%,100%{opacity:0;transform:translateX(0) scaleX(.6)}50%{opacity:.9;transform:translateX(40px) scaleX(1)}}
-  .ripple{position:absolute;width:20px;height:8px;margin:-4px 0 0 -10px;border-radius:50%;border:2px solid rgba(255,255,255,.85);pointer-events:none;animation:rip 2.4s ease-out forwards}
-  @keyframes rip{to{transform:scale(9);opacity:0}}
+  .pond{position:relative;padding:40px 40px 54px;background:linear-gradient(180deg,#DDEBFF 0%,#CFE2FF 55%,#D8E9FF 100%);overflow:hidden}
   .pond-in{position:relative;z-index:2;display:flex;align-items:center;gap:30px}
   .pond .txt{flex:1 1 0;min-width:0}
   .plabel{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--purple)}
@@ -74,9 +70,6 @@
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
   .pad .tile{position:relative;z-index:2;width:92px;height:92px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 22px -14px rgba(11,37,64,.35)}
   .pad .tile svg{width:62px;height:62px;overflow:visible}
-  .pad .ring{position:absolute;left:50%;bottom:-14px;width:110px;height:26px;margin-left:-55px;border-radius:50%;border:2px solid rgba(255,255,255,.9);animation:ring 5s ease-out infinite;z-index:1}
-  .pad .ring.r2{animation-delay:2.5s}
-  @keyframes ring{0%{transform:scale(.6);opacity:.95}100%{transform:scale(1.6);opacity:0}}
 
   /* ================= MEADOW: study / recharge / support ================= */
   .meadow{position:relative;padding:44px 40px 40px;background:linear-gradient(180deg,#F4FAF0 0%,#F7FBF4 100%)}
@@ -129,8 +122,8 @@
   .cal .t{position:relative;height:26px;border-radius:14px 14px 0 0;background:var(--blue)}
   .cal .t::before,.cal .t::after{content:"";position:absolute;top:-8px;left:20px;width:9px;height:20px;border-radius:5px;background:var(--navy)}
   .cal .t::after{left:auto;right:20px}
-  .cal .f{background:#fff;border-radius:0 0 14px 14px;text-align:center;padding:4px 0 8px;transform-origin:50% 0;transform:rotateX(-92deg);transition:transform 1.2s .8s cubic-bezier(.3,1.3,.5,1);box-shadow:0 14px 22px -16px rgba(11,37,64,.4)}
-  .dawn.go .cal .f{transform:none}
+  .cal .f{background:#fff;border-radius:0 0 14px 14px;text-align:center;padding:4px 0 8px;transform-origin:50% 0;transform:rotateX(-92deg);transition:transform .25s ease-in;box-shadow:0 14px 22px -16px rgba(11,37,64,.4)}
+  .dawn.flip .cal .f{transform:none;transition:transform 1.2s .5s cubic-bezier(.3,1.3,.5,1)}
   .cal .m{font-size:16px;font-weight:800}.cal .d{font-size:44px;font-weight:800;line-height:.95;letter-spacing:-.04em}
   .back h2{margin:0;font-size:clamp(28px,3.8vw,40px);line-height:1.1;letter-spacing:-.03em}
   .back p{margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--ink);font-weight:500}
@@ -146,7 +139,7 @@
     .mail{font-size:14px;max-width:100%;overflow-wrap:anywhere}.away,.help{padding:20px;gap:16px}.away .ic,.help .ic{width:70px;height:70px}
     .dawn{height:330px}.back{left:24px;right:24px;flex-direction:column;align-items:flex-start;top:30px}
   }
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.cell{opacity:1}h1 path{stroke-dashoffset:0}.dawn .rise{bottom:-20px}.cal .f{transform:none}.seeds{display:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.cell{opacity:1}h1 path{stroke-dashoffset:0}.dawn .rise{bottom:-20px}.cal .f{transform:none!important}.seeds{display:none}}
 </style>
 </head>
 <body>
@@ -167,7 +160,6 @@
     </div>
 
     <div class="copy rv">
-      <span class="label"><i><b></b></i>Dark Week</span>
       <h1 id="title">Time to <span class="p">Pause<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M5 13 C80 4 200 4 295 11"/></svg></span></h1>
       <p class="lede">This is a break week. Use the time to study or recharge.</p>
     </div>
@@ -181,16 +173,15 @@
 
   <!-- POND -->
   <section class="pond" id="pond" aria-labelledby="paused">
-    <div id="shines" aria-hidden="true"></div>
-    <div class="pond-in rv">
+        <div class="pond-in rv">
       <div class="txt">
         <div class="plabel"><span class="pbadge"><svg viewBox="0 0 14 14" fill="#fff"><rect x="3" y="2.5" width="2.6" height="9" rx="1"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="1"/></svg></span>On pause this week</div>
         <h2 id="paused">No new modules, tests, or live sessions this week.</h2>
       </div>
       <div class="pads" aria-hidden="true">
-        <div class="pad"><span class="ring"></span><span class="ring r2"></span><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.4" opacity=".3"/><rect x="9" y="10" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M14 18h12M14 24h12M14 30h7" stroke="#7E43D0" stroke-width="2.4"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
-        <div class="pad"><span class="ring"></span><span class="ring r2"></span><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="24" height="32" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M15 8V5h12v3" stroke="#0B2540" stroke-width="2.6"/><path d="M14 18l2.5 2.5L21 16M14 28l2.5 2.5L21 26" stroke="#7E43D0" stroke-width="2.4"/><path d="M24 19h4M24 29h4" stroke="#0B2540" stroke-width="2.2"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
-        <div class="pad"><span class="ring"></span><span class="ring r2"></span><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="26" height="21" rx="5" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="m31 20 10-6v18l-10-6" stroke="#0B2540" stroke-width="2.6" fill="#F0E6FF"/><circle cx="11" cy="19" r="1.6" fill="#7E43D0" stroke="none"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
+        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.4" opacity=".3"/><rect x="9" y="10" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M14 18h12M14 24h12M14 30h7" stroke="#7E43D0" stroke-width="2.4"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
+        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="24" height="32" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M15 8V5h12v3" stroke="#0B2540" stroke-width="2.6"/><path d="M14 18l2.5 2.5L21 16M14 28l2.5 2.5L21 26" stroke="#7E43D0" stroke-width="2.4"/><path d="M24 19h4M24 29h4" stroke="#0B2540" stroke-width="2.2"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
+        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="26" height="21" rx="5" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="m31 20 10-6v18l-10-6" stroke="#0B2540" stroke-width="2.6" fill="#F0E6FF"/><circle cx="11" cy="19" r="1.6" fill="#7E43D0" stroke="none"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
       </div>
     </div>
   </section>
@@ -246,31 +237,28 @@
 
   // reveal on scroll (works inside the Canvas iframe too)
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add(e.target.id==='dawn'?'go':'in'); io.unobserve(e.target); } });
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{threshold:.25}) : null;
-  document.querySelectorAll('.rv, #dawn').forEach(function(el,i){
-    if(!io||reduce){ el.classList.add(el.id==='dawn'?'go':'in'); return; }
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    if(!io||reduce){ el.classList.add('in'); return; }
     el.style.transitionDelay = (el.classList.contains('card') ? (i%2)*0.15 : 0)+'s';
     io.observe(el);
   });
+  // sunrise plays once; the calendar flips every time you reach the end
+  var dawn=document.getElementById('dawn');
+  if('IntersectionObserver' in window && !reduce){
+    new IntersectionObserver(function(es){
+      var on=es[0].isIntersecting;
+      if(on) dawn.classList.add('go');
+      dawn.classList.toggle('flip',on);
+    },{threshold:.45}).observe(dawn);
+  } else { dawn.classList.add('go','flip'); }
 
   if(!reduce){
     // drifting seeds across the whole scene
     var s=document.getElementById('seeds');
     for(var i=0;i<22;i++){var e=document.createElement('span');e.className='seed';var z=2+Math.random()*4;
       e.style.cssText='left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;--dx:'+(Math.random()*160-80)+'px;animation-duration:'+(26+Math.random()*24)+'s;animation-delay:-'+(Math.random()*40)+'s';s.appendChild(e)}
-    // water shimmer
-    var sh=document.getElementById('shines'), pond=document.getElementById('pond');
-    for(var k=0;k<14;k++){var l=document.createElement('span');l.className='shine';
-      l.style.cssText='left:'+(Math.random()*90)+'%;top:'+(10+Math.random()*80)+'%;width:'+(30+Math.random()*60)+'px;animation-duration:'+(5+Math.random()*5)+'s;animation-delay:-'+(Math.random()*8)+'s';sh.appendChild(l)}
-    // touch the water: ripples follow the pointer
-    var last=0;
-    pond.addEventListener('pointermove',function(ev){
-      var now=Date.now(); if(now-last<140) return; last=now;
-      var r=pond.getBoundingClientRect(), rp=document.createElement('span'); rp.className='ripple';
-      rp.style.left=(ev.clientX-r.left)+'px'; rp.style.top=(ev.clientY-r.top)+'px';
-      sh.appendChild(rp); setTimeout(function(){rp.remove()},2500);
-    });
   }
 
   // calm sounds: soft generated "waves" (no audio files)

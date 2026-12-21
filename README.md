@@ -58,7 +58,7 @@ The repository currently includes the following files and folders:
 | `ailep-dark.html` | Dark-themed AILEP homepage |
 | `ailep-homepage.html` | AILEP homepage interface |
 | `vital-signs-flashcards.html` | Standalone vital signs flashcard resource |
-| `ah-dark-week.html` | Allied Health Dark Week page (Dec 28 – Jan 3) with live week tracker; preview any day with `?date=YYYY-MM-DD` |
+| `ah-dark-week.html` | Allied Health Dark Week page (Dec 28 – Jan 3) |
 | `SPT Homepage/` | Supporting files associated with the SPT Homepage work; inspect the folder before making changes |
 | `README.md` | Project documentation and maintenance instructions |
 

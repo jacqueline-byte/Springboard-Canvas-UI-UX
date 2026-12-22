@@ -8,13 +8,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#0B2540;--blue:#0455F6;--blue75:#DEEBFF;--leaf:#C3F570;--leaf100:#DCFBDA;--leaf50:#F4FDEC;--spark:#7BD62E;--purple:#7E43D0;--purple50:#F0E6FF;--ink:#2B4057;--muted:#4A5B70}
+  :root{--navy:#0B2540;--blue:#0455F6;--blue75:#DEEBFF;--leaf:#C3F570;--leaf100:#DCFBDA;--leaf50:#F4FDEC;--spark:#7BD62E;--ink:#2B4057;--muted:#4A5B70}
   *{box-sizing:border-box}html,body{margin:0}
   body{font-family:"Manrope",system-ui,sans-serif;color:var(--navy);background:transparent;-webkit-font-smoothing:antialiased}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
 
-  .world{position:relative;overflow:hidden;border-radius:30px;background:#F7FBF4}
+  .world{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(180deg,#DEEBFF 0%,#EDF4FF 34%,#E4EFFF 66%,#C7DCFF 100%)}
+  .flow{position:absolute;border-radius:50%;pointer-events:none;animation:swell 16s ease-in-out infinite}
+  .flow.f1{left:-40%;top:350px;width:180%;height:440px;background:rgba(255,255,255,.42)}
+  .flow.f2{left:-45%;top:760px;width:190%;height:420px;background:rgba(255,255,255,.36);animation-delay:-8s}
+  @keyframes swell{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
   .seeds{position:absolute;inset:0;pointer-events:none;z-index:5}
   .seed{position:absolute;bottom:-10px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9);opacity:0;animation:seed linear infinite}
   @keyframes seed{0%{opacity:0;transform:translate(0,0)}10%{opacity:.85}90%{opacity:.6}100%{opacity:0;transform:translate(var(--dx),-1400px)}}
@@ -24,21 +28,16 @@
   .rv.in{opacity:1;transform:none}
 
   /* ================= HERO: morning meadow ================= */
-  .hero{position:relative;min-height:470px;background:linear-gradient(180deg,#C9DEFF 0%,#E3EEFF 45%,#F3F8EC 100%);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:46px 40px 150px}
-  .sun{position:absolute;right:13%;top:46px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,160,.95) 0%,rgba(255,226,120,.55) 30%,rgba(255,240,190,0) 68%);animation:breathe 9s ease-in-out infinite}
+  .hero{position:relative;min-height:400px;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:44px 40px 40px}
+  .sun{position:absolute;right:13%;top:46px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.5) 38%,rgba(255,255,255,0) 70%);animation:breathe 9s ease-in-out infinite}
   @keyframes breathe{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.08);opacity:1}}
-  .cloud{position:absolute;opacity:.95;animation:drift linear infinite}
-  .cloud svg{display:block;width:100%;height:auto}
   .twk{position:absolute;z-index:4;width:12px;height:12px;opacity:0;animation:twk 4.8s ease-in-out infinite}
   .twk::before,.twk::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
   .twk::before{width:2px;height:12px}.twk::after{width:12px;height:2px}
   @keyframes twk{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:.95;transform:scale(1) rotate(45deg)}60%{opacity:.95}}
-  @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
   .hills{position:absolute;left:0;right:0;bottom:0;height:170px;pointer-events:none}
-  .hill{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:roll linear infinite}
+  .hill{position:absolute;left:0;bottom:0;width:100%;height:100%}
   .hill svg{display:block;width:100%;height:100%}
-  @keyframes roll{to{transform:translateX(-50%)}}
-  .hill.still{animation:none;width:100%}
   .copy{position:relative;z-index:3}
   .label{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--navy);background:rgba(255,255,255,.65);padding:7px 14px 7px 8px;border-radius:999px;backdrop-filter:blur(6px)}
   .label i{width:22px;height:22px;border-radius:50%;background:var(--leaf);display:grid;place-items:center}
@@ -62,46 +61,40 @@
   @keyframes halo{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
 
   /* ================= POND: what's on pause ================= */
-  .pond{position:relative;padding:40px 40px 54px;background:linear-gradient(180deg,#DDEBFF 0%,#CFE2FF 55%,#D8E9FF 100%);overflow:hidden}
+  .pond{position:relative;padding:22px 40px 26px}
   .pond-in{position:relative;z-index:2;display:flex;align-items:center;gap:30px}
   .pond .txt{flex:1 1 0;min-width:0}
-  .plabel{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--purple)}
-  .pbadge{width:34px;height:34px;border-radius:50%;background:var(--purple);display:grid;place-items:center}
+  .plabel{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--blue)}
+  .pbadge{width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
   .pbadge svg{width:14px;height:14px}
+  .hero,.pond,.meadow{z-index:1}
   .pond h2{margin:14px 0 0;font-size:clamp(26px,3.2vw,32px);line-height:1.2;letter-spacing:-.02em}
-  .pads{flex:0 0 auto;display:flex;gap:22px;padding-bottom:16px}
+  .pads{flex:0 0 auto;display:flex;gap:22px;padding-bottom:0}
   .pad{position:relative}
   .pad .tile{position:relative;z-index:2;width:92px;height:92px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 22px -14px rgba(11,37,64,.35)}
   .pad .tile svg{width:62px;height:62px;overflow:visible}
 
   /* ================= MEADOW: study / recharge / support ================= */
-  .meadow{position:relative;padding:44px 40px 40px;background:linear-gradient(180deg,#F4FAF0 0%,#F7FBF4 100%)}
-  .wave-top{position:absolute;left:0;right:0;top:2px;height:42px;transform:translateY(-100%);pointer-events:none}
-  .wave-top svg{display:block;width:100%;height:100%}
+  .meadow{position:relative;padding:10px 40px 26px}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .card{position:relative;overflow:hidden;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:center;min-height:200px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+  .card{position:relative;overflow:hidden;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:center;min-height:170px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
   .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(11,37,64,.4)}
   .card.row{flex-direction:row;align-items:center;gap:22px}
   .card.row,.away,.help{justify-content:flex-start}
   .card.row p,.away p,.help p{margin:0;font-size:17px;line-height:1.55;color:var(--ink);max-width:none}
   .help .mail{margin-top:12px}
-  .ic{flex:0 0 auto;width:96px;height:96px;border-radius:28px;background:#fff;display:grid;place-items:center}
+  .ic{flex:0 0 auto;width:96px;height:96px;border-radius:28px;background:var(--blue75);display:grid;place-items:center}
   .ic svg{width:66px;height:66px;overflow:visible}
   .card h3{margin:0;font-size:26px;letter-spacing:-.02em}
   .card p{margin:14px 0 0;font-size:16.5px;line-height:1.6;color:var(--ink);max-width:380px}
-  .study{background:linear-gradient(140deg,#F3F7FF 0%,var(--blue75) 100%)}
-  .rest{background:linear-gradient(140deg,#FBFFF6 0%,var(--leaf100) 100%)}
-  .card .glow{position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;opacity:.55;animation:breathe 9s ease-in-out infinite}
-  .study .glow{background:radial-gradient(closest-side,rgba(4,85,246,.18),transparent)}
-  .rest .glow{background:radial-gradient(closest-side,rgba(123,214,46,.28),transparent);animation-delay:-4.5s}
+  .study,.rest{background:#fff}
   .flip{transform-origin:24px 32px;animation:flip 5s ease-in-out infinite}
   @keyframes flip{0%,70%,100%{transform:rotate(0)}82%{transform:rotate(-24deg)}}
   .cell{opacity:.18;animation:charge 3.6s ease-in-out infinite}
   .cell.c2{animation-delay:.5s}.cell.c3{animation-delay:1s}
   @keyframes charge{0%,8%{opacity:.18}28%,80%{opacity:1}100%{opacity:.18}}
-  .away,.help{background:#fff;border:1.5px solid #E3E8F0;flex-direction:row;align-items:center;gap:20px;min-height:170px}
-  .away{background:#F7F8FA}
-  .away .ic{background:#fff;border:1.5px solid #E3E8F0;width:84px;height:84px}
+  .away,.help{background:#fff;flex-direction:row;align-items:center;gap:20px;min-height:170px}
+  .away .ic{width:84px;height:84px}
   .help .ic{background:var(--blue75);width:84px;height:84px;position:relative}
   .away .ic svg,.help .ic svg{width:56px;height:56px}
   .away p,.help p{margin:4px 0 0;max-width:none}
@@ -116,10 +109,10 @@
   .mail:hover{transform:translateY(-2px)}
 
   /* ================= DAWN: back Jan 4 ================= */
-  .dawn{position:relative;height:300px;overflow:hidden;background:linear-gradient(180deg,#F7FBF4 0%,#E6EFFD 35%,#FBF5E6 100%)}
-  .dawn .rise{position:absolute;left:80%;bottom:20px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.95) 0%,rgba(255,234,170,.75) 45%,rgba(255,234,170,0) 72%);opacity:0;transform:translateY(24px);transition:opacity 2.4s ease,transform 3s cubic-bezier(.2,.8,.2,1)}
+  .dawn{position:relative;height:270px;overflow:hidden}
+  .dawn .rise{position:absolute;left:80%;bottom:54px;width:130px;height:130px;margin-left:-65px;border-radius:50%;background:radial-gradient(circle,#FFF4CC 0%,#FFEBB0 62%,rgba(255,235,176,0) 72%);opacity:0;transform:translateY(24px);transition:opacity 2.4s ease,transform 3s cubic-bezier(.2,.8,.2,1)}
   .dawn.go .rise{opacity:1;transform:none}
-  .dawn .haze{position:absolute;left:80%;bottom:-120px;width:520px;height:420px;margin-left:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,200,.55),rgba(255,240,200,0));opacity:0;transition:opacity 3s ease .4s}
+  .dawn .haze{position:absolute;left:80%;bottom:-26px;width:290px;height:290px;margin-left:-145px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,248,224,.9) 35%,rgba(255,250,235,.45) 65%,rgba(255,252,242,0) 100%);opacity:0;transition:opacity 3s ease .4s}
   .dawn.go .haze{opacity:1}
   .dawn .hills{height:120px}
   .back{position:absolute;left:40px;top:44px;z-index:4;display:flex;align-items:center;gap:22px}
@@ -132,15 +125,17 @@
   .back h2{margin:0;font-size:clamp(28px,3.8vw,40px);line-height:1.1;letter-spacing:-.03em}
   .back p{margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--ink);font-weight:500}
 
+  @media (max-width:900px){.away .ic,.help .ic{width:72px;height:72px;border-radius:22px}.away,.help{gap:16px;padding:22px}.mail{font-size:14px;padding:8px 13px;white-space:nowrap}}
   @media (max-width:760px){
-    .hero{grid-template-columns:1fr;padding:34px 24px 140px}
+    .hero{grid-template-columns:1fr;padding:34px 24px 30px}
     h1{white-space:normal}
     .owl{max-width:330px;margin-top:10px}
     .sun{right:-40px;top:260px}
-    .pond{padding:34px 24px 46px}.pond-in{flex-direction:column;align-items:flex-start}
+    .pond{padding:24px}.pond-in{flex-direction:column;align-items:flex-start}
     .pads{gap:14px}.pad .tile{width:76px;height:76px;border-radius:22px}.pad .tile svg{width:50px;height:50px}
-    .meadow{padding:36px 24px}.grid{grid-template-columns:1fr}
-    .mail{font-size:14px;max-width:100%;overflow-wrap:anywhere}.away,.help{padding:20px;gap:16px}.away .ic,.help .ic{width:70px;height:70px}
+    .meadow{padding:14px 24px 26px}.grid{grid-template-columns:1fr}
+    .mail{font-size:12.5px;padding:8px 11px}.away,.help{padding:18px;gap:14px}.away .ic,.help .ic{width:64px;height:64px}
+    .dawn .rise{bottom:190px;width:100px;height:100px;margin-left:-50px}.dawn .haze{bottom:135px;width:210px;height:210px;margin-left:-105px}
     .dawn{height:330px}.back{left:24px;right:24px;flex-direction:column;align-items:flex-start;top:30px}
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.cell{opacity:1}h1 path{stroke-dashoffset:0}.dawn .rise,.dawn .haze{opacity:1;transform:none}.seeds{display:none}}
@@ -148,23 +143,16 @@
 </head>
 <body>
 <div class="world" id="world">
+  <span class="flow f1" aria-hidden="true"></span><span class="flow f2" aria-hidden="true"></span>
   <div class="seeds" id="seeds" aria-hidden="true"></div>
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="title">
     <span class="sun" aria-hidden="true"></span>
-    <div class="cloud" style="top:44px;width:150px;animation-duration:95s;animation-delay:-20s" aria-hidden="true"><svg viewBox="0 0 120 50"><path d="M20 44h82a16 16 0 0 0 0-32 24 24 0 0 0-44-6A18 18 0 0 0 26 18a13 13 0 0 0-6 26Z" fill="#fff"/></svg></div>
-    <div class="cloud" style="top:120px;width:96px;animation-duration:120s;animation-delay:-70s;opacity:.8" aria-hidden="true"><svg viewBox="0 0 120 50"><path d="M20 44h82a16 16 0 0 0 0-32 24 24 0 0 0-44-6A18 18 0 0 0 26 18a13 13 0 0 0-6 26Z" fill="#fff"/></svg></div>
-    <div class="cloud" style="top:22px;width:110px;animation-duration:140s;animation-delay:-110s;opacity:.7" aria-hidden="true"><svg viewBox="0 0 120 50"><path d="M20 44h82a16 16 0 0 0 0-32 24 24 0 0 0-44-6A18 18 0 0 0 26 18a13 13 0 0 0-6 26Z" fill="#fff"/></svg></div>
 
     <span class="twk" style="right:30%;top:70px;animation-delay:0s" aria-hidden="true"></span>
     <span class="twk" style="right:6%;top:150px;animation-delay:1.8s" aria-hidden="true"></span>
     <span class="twk" style="right:24%;top:330px;animation-delay:3.3s" aria-hidden="true"></span>
-    <div class="hills" aria-hidden="true">
-      <div class="hill" style="animation-duration:160s;bottom:34px;opacity:.75"><svg viewBox="0 0 2000 170" preserveAspectRatio="none"><path d="M0 90 C170 40 330 40 500 90 S830 140 1000 90 S1330 40 1500 90 S1830 140 2000 90 V170 H0Z" fill="#DCFBDA"/></svg></div>
-      <div class="hill" style="animation-duration:110s;bottom:12px"><svg viewBox="0 0 2000 170" preserveAspectRatio="none"><path d="M0 110 C200 70 300 140 500 110 S800 60 1000 110 S1300 70 1500 110 S1800 60 2000 110 V170 H0Z" fill="#C3F570" opacity=".85"/></svg></div>
-      <div class="hill" style="animation-duration:75s"><svg viewBox="0 0 2000 170" preserveAspectRatio="none"><path d="M0 130 C150 105 350 155 500 130 S850 105 1000 130 S1150 155 1500 130 S1850 105 2000 130 V170 H0Z" fill="#DDEBFF"/></svg></div>
-    </div>
 
     <div class="copy rv">
       <h1 id="title">Take a <span class="p">Pause<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M5 13 C80 4 200 4 295 11"/></svg></span></h1>
@@ -186,25 +174,24 @@
         <h2 id="paused">No new modules, tests, or live sessions this week.</h2>
       </div>
       <div class="pads" aria-hidden="true">
-        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.4" opacity=".3"/><rect x="9" y="10" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M14 18h12M14 24h12M14 30h7" stroke="#7E43D0" stroke-width="2.4"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
-        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="24" height="32" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M15 8V5h12v3" stroke="#0B2540" stroke-width="2.6"/><path d="M14 18l2.5 2.5L21 16M14 28l2.5 2.5L21 26" stroke="#7E43D0" stroke-width="2.4"/><path d="M24 19h4M24 29h4" stroke="#0B2540" stroke-width="2.2"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
-        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="26" height="21" rx="5" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="m31 20 10-6v18l-10-6" stroke="#0B2540" stroke-width="2.6" fill="#F0E6FF"/><circle cx="11" cy="19" r="1.6" fill="#7E43D0" stroke="none"/><circle cx="34" cy="36" r="8" fill="#7E43D0"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
+        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.4" opacity=".3"/><rect x="9" y="10" width="22" height="30" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M14 18h12M14 24h12M14 30h7" stroke="#0455F6" stroke-width="2.4"/><circle cx="34" cy="36" r="8" fill="#0455F6"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
+        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="24" height="32" rx="4" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="M15 8V5h12v3" stroke="#0B2540" stroke-width="2.6"/><path d="M14 18l2.5 2.5L21 16M14 28l2.5 2.5L21 26" stroke="#0455F6" stroke-width="2.4"/><path d="M24 19h4M24 29h4" stroke="#0B2540" stroke-width="2.2"/><circle cx="34" cy="36" r="8" fill="#0455F6"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
+        <div class="pad"><div class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="26" height="21" rx="5" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="m31 20 10-6v18l-10-6" stroke="#0B2540" stroke-width="2.6" fill="#DEEBFF"/><circle cx="11" cy="19" r="1.6" fill="#0455F6" stroke="none"/><circle cx="34" cy="36" r="8" fill="#0455F6"/><path d="M32 33v6M36 33v6" stroke="#fff" stroke-width="2.2"/></svg></div></div>
       </div>
     </div>
   </section>
 
   <!-- MEADOW -->
   <section class="meadow" aria-label="How to use the week and who to contact">
-    <div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 40 V22 C160 2 320 2 500 20 S840 38 1000 16 V40Z" fill="#F4FAF0"/></svg></div>
     <div class="grid">
-      <article class="card study row rv"><span class="glow"></span>
+      <article class="card study row rv">
         <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path d="M8 12c6-2 11-1 16 3v24c-5-4-10-5-16-3Z" stroke="#0B2540" stroke-width="2.6" fill="#DEEBFF"/>
           <path d="M40 12c-6-2-11-1-16 3v24c5-4 10-5 16-3Z" stroke="#0B2540" stroke-width="2.6" fill="#fff"/>
           <path class="flip" d="M24 15c3-3 7-4 11-4v20c-4 0-8 1-11 4" stroke="#0455F6" stroke-width="2.4" fill="#fff"/>
           <path d="M12 19c3-.6 5.5-.2 8 1M12 25c3-.6 5.5-.2 8 1" stroke="#0455F6" stroke-width="2"/></svg></span>
         <p>Review past lessons or catch up on anything you missed.</p></article>
-      <article class="card rest row rv"><span class="glow"></span>
+      <article class="card rest row rv">
         <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="15" width="34" height="19" rx="5.5" stroke="#0B2540" stroke-width="2.6" fill="#fff"/>
           <path d="M42 21.5v6" stroke="#0B2540" stroke-width="3.4"/>
@@ -213,7 +200,7 @@
           <rect class="cell c3" x="26.5" y="19.5" width="7.5" height="10" rx="1.8" fill="#C3F570" stroke="none"/></svg></span>
         <p>Take some time to rest so you come back feeling refreshed.</p></article>
       <article class="card away rv">
-        <span class="ic" style="position:relative"><svg viewBox="0 0 48 48" fill="none" stroke="#4A5B70" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="17" r="7"/><path d="M11 40c1-8 6-12 13-12s12 4 13 12"/></svg></span>
+        <span class="ic" style="position:relative"><svg viewBox="0 0 48 48" fill="none" stroke="#0B2540" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="17" r="7"/><path d="M11 40c1-8 6-12 13-12s12 4 13 12"/></svg></span>
         <p>Your instructor is away this week.</p></article>
       <article class="card help rv">
         <span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="25" rx="4.5" stroke="#0B2540" stroke-width="2.6" fill="#fff"/><path d="m8 15 16 11 16-11" stroke="#0455F6" stroke-width="2.6"/></svg><span class="dot"></span></span>
@@ -226,8 +213,8 @@
     <span class="haze" aria-hidden="true"></span>
     <span class="rise" aria-hidden="true"></span>
     <div class="hills" aria-hidden="true">
-      <div class="hill still" style="bottom:26px;opacity:.8"><svg viewBox="0 0 2000 120" preserveAspectRatio="none"><path d="M0 60 C170 20 330 20 500 60 S830 100 1000 60 S1330 20 1500 60 S1830 100 2000 60 V120 H0Z" fill="#DCFBDA"/></svg></div>
-      <div class="hill still"><svg viewBox="0 0 2000 120" preserveAspectRatio="none"><path d="M0 80 C200 45 300 105 500 80 S800 40 1000 80 S1300 45 1500 80 S1800 40 2000 80 V120 H0Z" fill="#C3F570"/></svg></div>
+      <div class="hill" style="bottom:22px"><svg viewBox="0 0 2000 120" preserveAspectRatio="none"><path d="M0 60 C170 20 330 20 500 60 S830 100 1000 60 S1330 20 1500 60 S1830 100 2000 60 V120 H0Z" fill="#D3E4FF"/></svg></div>
+      <div class="hill"><svg viewBox="0 0 2000 120" preserveAspectRatio="none"><path d="M0 80 C200 45 300 105 500 80 S800 40 1000 80 S1300 45 1500 80 S1800 40 2000 80 V120 H0Z" fill="#B9D2FF"/></svg></div>
     </div>
     <div class="back">
       <div class="cal" aria-hidden="true"><div class="t"></div><div class="f"><div class="m">Jan</div><div class="d">4</div></div></div>

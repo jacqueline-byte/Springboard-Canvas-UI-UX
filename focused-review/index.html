@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Focused Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0b2540;
+    --ink: #3d4f66;
+    --blue: #0455f6;
+    --blue-soft: #deebff;
+    --lav: #f0e6ff;
+    --lav-deep: #e2d3f7;
+    --mint: #e7fbe1;
+    --mint-deep: #cdeec3;
+    --leaf: #c3f570;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    position: relative;
+    font-family: "Lato", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    color: var(--navy);
+    background: #ffffff;
+    overflow-x: hidden;
+  }
+  .page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 48px 28px 72px; }
+
+  /* ambient background blobs */
+  .ambient { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .ambient svg { position: absolute; }
+  .a1 { width: 520px; top: -160px; right: -200px; opacity: .9; animation: drift 18s ease-in-out infinite; }
+  .a2 { width: 420px; top: 900px; left: -240px; opacity: .8; animation: drift 22s ease-in-out infinite reverse; }
+  .a3 { width: 460px; bottom: 120px; right: -220px; opacity: .8; animation: drift 20s ease-in-out infinite; }
+  @keyframes drift { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-24px,18px) rotate(8deg); } }
+
+  /* morphing blob helper */
+  .morph path { animation: morph 12s ease-in-out infinite; }
+  @keyframes morph {
+    0%,100% { d: path("M421,301Q402,402,301,433Q200,464,121,382Q42,300,98,193Q154,86,268,73Q382,60,411,180Q440,300,421,301Z"); }
+    50%     { d: path("M436,312Q383,424,276,441Q169,458,105,367Q41,276,103,177Q165,78,281,82Q397,86,443,193Q489,300,436,312Z"); }
+  }
+
+  /* hero */
+  .hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; margin-bottom: 70px; }
+  .hero h1 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; font-weight: 900; letter-spacing: -0.5px; }
+  .hero h1 .accent { color: var(--blue); }
+  .hero p { margin: 18px 0 0; font-size: 19px; line-height: 1.65; color: var(--ink); max-width: 460px; }
+  .hero-art { position: relative; aspect-ratio: 1.15 / 1; display: grid; place-items: center; }
+  .hero-art svg { position: absolute; inset: -6% -4%; width: 108%; height: 112%; }
+  .hero-art img { position: relative; width: 92%; height: auto; animation: float 6s ease-in-out infinite; }
+  .spark { position: absolute; width: 10px; height: 28px; border-radius: 10px; background: var(--leaf); }
+  .spark.s1 { top: 6%; right: 12%; transform: rotate(28deg); }
+  .spark.s2 { top: 2%; right: 4%; transform: rotate(62deg); height: 22px; }
+  .spark.s3 { top: 16%; right: 1%; transform: rotate(96deg); height: 18px; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* steps */
+  .steps { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 54px; }
+  .step { display: grid; grid-template-columns: 210px 1fr; gap: 36px; align-items: center; }
+  .step.flip { grid-template-columns: 1fr 210px; }
+  .step.flip .bubble { order: 2; }
+  .step.flip .copy { order: 1; text-align: right; }
+  .step.flip .copy p { margin-left: auto; }
+  .bubble { position: relative; width: 210px; height: 196px; display: grid; place-items: center; }
+  .bubble svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bubble img { position: relative; width: 96px; height: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); animation: float 7s ease-in-out infinite; }
+  .step:nth-child(2) .bubble img { animation-delay: -2s; }
+  .step:nth-child(3) .bubble img { animation-delay: -4s; }
+  .step:nth-child(4) .bubble img { animation-delay: -1s; }
+  .step:hover .bubble img { transform: scale(1.08) rotate(-4deg); }
+  .copy h2 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; font-weight: 900; color: var(--blue); letter-spacing: -0.3px; }
+  .copy p { margin: 0; font-size: 18px; line-height: 1.7; color: var(--ink); max-width: 620px; }
+
+  /* closing */
+  .finale { position: relative; z-index: 2; margin-top: 90px; display: grid; place-items: center; min-height: 220px; }
+  .finale svg { position: absolute; width: min(620px, 100%); height: 220px; }
+  .finale h3 { position: relative; margin: 0; font-size: clamp(32px, 5vw, 52px); font-weight: 900; font-style: italic; color: var(--navy); letter-spacing: -0.5px; }
+  .finale .spark { background: var(--blue); }
+  .finale .f1 { left: 18%; top: 22%; transform: rotate(-40deg); }
+  .finale .f2 { left: 14%; top: 42%; transform: rotate(-80deg); height: 22px; }
+  .finale .f3 { right: 18%; top: 22%; transform: rotate(40deg); }
+  .finale .f4 { right: 14%; top: 42%; transform: rotate(80deg); height: 22px; }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .step, .step.flip { grid-template-columns: 1fr; text-align: left; }
+    .step.flip .bubble { order: 0; }
+    .step.flip .copy { order: 1; text-align: left; }
+    .step.flip .copy p { margin-left: 0; }
+    .bubble { margin: 0 auto; }
+    .finale .spark { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+    <svg class="a1 morph" viewBox="0 0 500 500"><path fill="#deebff" d="M421,301Q402,402,301,433Q200,464,121,382Q42,300,98,193Q154,86,268,73Q382,60,411,180Q440,300,421,301Z"/></svg>
+    <svg class="a2 morph" viewBox="0 0 500 500"><path fill="#f0e6ff" d="M421,301Q402,402,301,433Q200,464,121,382Q42,300,98,193Q154,86,268,73Q382,60,411,180Q440,300,421,301Z"/></svg>
+    <svg class="a3 morph" viewBox="0 0 500 500"><path fill="#e7fbe1" d="M421,301Q402,402,301,433Q200,464,121,382Q42,300,98,193Q154,86,268,73Q382,60,411,180Q440,300,421,301Z"/></svg>
+  </div>
+<main class="page">
+
+
+  <section class="hero reveal">
+    <div>
+      <h1>When you finish Practice Exam 1, you&rsquo;ll gain access to a <span class="accent">Focused Review &mdash;</span></h1>
+      <p>a personalized score report telling you what you missed, and where you should dedicate more time and attention.</p>
+    </div>
+    <div class="hero-art">
+      <svg class="morph" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#e7fbe1" d="M421,301Q402,402,301,433Q200,464,121,382Q42,300,98,193Q154,86,268,73Q382,60,411,180Q440,300,421,301Z"/></svg>
+      <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span>
+      <img src="images/study-desk.png" alt="Student studying at a desk" />
+    </div>
+  </section>
+
+  <section class="steps">
+    <article class="step reveal">
+      <div class="bubble">
+        <svg viewBox="-10 -10 230 216" aria-hidden="true"><path fill="#e2d3f7" transform="translate(10 10)" d="M122,10C172,4,206,48,200,98C194,150,168,186,112,188C58,190,10,166,8,112C6,62,30,20,72,14C90,11,104,12,122,10Z"/><path fill="#f0e6ff" d="M122,10C172,4,206,48,200,98C194,150,168,186,112,188C58,190,10,166,8,112C6,62,30,20,72,14C90,11,104,12,122,10Z"/></svg>
+        <img src="images/timer.png" alt="" />
+      </div>
+      <div class="copy">
+        <h2>Set a timer for two hours.</h2>
+        <p>Use the Practice Exam 1 Focused Review as a map guiding you towards the concepts you need to re-review from prior weeks.</p>
+      </div>
+    </article>
+
+    <article class="step flip reveal">
+      <div class="bubble">
+        <svg viewBox="-10 -10 230 216" aria-hidden="true"><path fill="#cdeec3" transform="translate(10 10)" d="M88,8C138,-2,196,26,204,84C210,134,186,182,128,190C76,196,22,174,8,124C-4,80,30,20,88,8Z"/><path fill="#e7fbe1" d="M88,8C138,-2,196,26,204,84C210,134,186,182,128,190C76,196,22,174,8,124C-4,80,30,20,88,8Z"/></svg>
+        <img src="images/headphones.png" alt="" />
+      </div>
+      <div class="copy">
+        <h2>Maximize your focus!</h2>
+        <p>Turn on music, clear your workspace, or make any other adjustments to your environment to maximize your focus. Then head back to modules and study guides from Weeks 1-6 to review concepts that haven&rsquo;t yet stuck.</p>
+      </div>
+    </article>
+
+    <article class="step reveal">
+      <div class="bubble">
+        <svg viewBox="-10 -10 230 216" aria-hidden="true"><path fill="#c7dbff" transform="translate(10 10)" d="M116,6C170,12,208,62,198,116C190,164,146,194,94,188C42,182,2,140,6,90C10,40,62,0,116,6Z"/><path fill="#deebff" d="M116,6C170,12,208,62,198,116C190,164,146,194,94,188C42,182,2,140,6,90C10,40,62,0,116,6Z"/></svg>
+        <img src="images/phone.png" alt="" />
+      </div>
+      <div class="copy">
+        <h2>Accountability buddy</h2>
+        <p>Sometimes it helps to have an accountability buddy. Call or text a friend and ask them to keep you accountable to sitting for two, interrupted study hours.</p>
+      </div>
+    </article>
+
+    <article class="step flip reveal">
+      <div class="bubble">
+        <svg viewBox="-10 -10 230 216" aria-hidden="true"><path fill="#e2d3f7" transform="translate(10 10)" d="M98,10C148,0,198,30,204,90C210,146,170,192,112,192C52,192,4,158,8,102C10,56,48,20,98,10Z"/><path fill="#f0e6ff" d="M98,10C148,0,198,30,204,90C210,146,170,192,112,192C52,192,4,158,8,102C10,56,48,20,98,10Z"/></svg>
+        <img src="images/gift.png" alt="" />
+      </div>
+      <div class="copy">
+        <h2>Reward yourself!</h2>
+        <p>How will you reward yourself after two hours of dedicated study? Maybe you&rsquo;ll watch a favorite TV show, eat a favorite meal, or hang out with a loved one. Having a small treat to look forward to can sometimes help you push through.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="finale reveal">
+    <svg viewBox="0 0 620 220" preserveAspectRatio="none" aria-hidden="true"><path fill="#e7fbe1" d="M310,14C430,10,600,40,608,110C616,182,450,210,310,206C170,202,10,184,12,112C14,42,190,18,310,14Z"/></svg>
+    <span class="spark f1" aria-hidden="true"></span><span class="spark f2" aria-hidden="true"></span>
+    <span class="spark f3" aria-hidden="true"></span><span class="spark f4" aria-hidden="true"></span>
+    <h3>Good luck studying!</h3>
+  </section>
+
+</main>
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

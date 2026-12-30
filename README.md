@@ -59,6 +59,7 @@ The repository currently includes the following files and folders:
 | `ailep-homepage.html` | AILEP homepage interface |
 | `vital-signs-flashcards.html` | Standalone vital signs flashcard resource |
 | `ah-dark-week.html` | Allied Health Dark Week page (Dec 28 – Jan 3) |
+| `focused-review/` | Week 6 Focused Review study tips page (CMA Cottage Health); `index.html` plus its `images/` folder |
 | `SPT Homepage/` | Supporting files associated with the SPT Homepage work; inspect the folder before making changes |
 | `README.md` | Project documentation and maintenance instructions |
 
